@@ -17,10 +17,15 @@ function CreateTeacherForm() {
 
     const {
         register,
+        control,
         handleSubmit,
         setError,
         formState: { errors },
-    } = useForm()
+    } = useForm({
+        defaultValues: {
+            subject: '',
+        },
+    })
 
     function onSubmit(data) {
         createTeacher(data, {
@@ -69,6 +74,7 @@ function CreateTeacherForm() {
 
                     <Select
                         id="subject"
+                        name="subject"
                         label="Subject"
                         placeholder="Select a subject"
                         options={SUBJECTS.map((subject) => ({
@@ -76,11 +82,13 @@ function CreateTeacherForm() {
                             value: subject,
                         }))}
                         error={errors.subject}
-                        registration={register('subject', {
+                        control={control}
+                        disabled={isCreating}
+                        rules={{
                             required: 'Please select a subject.',
                             validate: (value) =>
                                 SUBJECTS.includes(value) || 'Invalid subject.',
-                        })}
+                        }}
                     />
 
                     <Input

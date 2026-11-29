@@ -1,4 +1,4 @@
-import { useNavigate } from 'react-router-dom'
+import { useNavigate, Link } from 'react-router-dom'
 import { useForm } from 'react-hook-form'
 import { ArrowLeftIcon } from '@heroicons/react/24/solid'
 import { CLASS_LEVELS } from '../../utils/constants'
@@ -14,15 +14,23 @@ import toast from 'react-hot-toast'
 
 function CreateClassForm() {
     const navigate = useNavigate()
-    const { teachers, isPending, error } = useTeachers()
+    // const { teachers, isPending, error } = useTeachers()
+    const { isPending, error } = useTeachers()
+    const teachers = []
     const { createClass, isCreating } = useCreateClass()
 
     const {
         register,
+        control,
         handleSubmit,
         setError,
         formState: { errors },
-    } = useForm()
+    } = useForm({
+        defaultValues: {
+            level: '',
+            teacherEmail: '',
+        },
+    })
 
     function onSubmit(data) {
         createClass(data, {
@@ -64,6 +72,7 @@ function CreateClassForm() {
                 <fieldset disabled={isCreating} className="flex flex-col gap-6">
                     <Select
                         id="level"
+                        name="level"
                         label="Class Level"
                         placeholder="Select a level"
                         options={CLASS_LEVELS.map((level) => ({
@@ -71,12 +80,14 @@ function CreateClassForm() {
                             value: level,
                         }))}
                         error={errors.level}
-                        registration={register('level', {
+                        control={control}
+                        disabled={isCreating}
+                        rules={{
                             required: 'Please select a level.',
                             validate: (value) =>
                                 CLASS_LEVELS.includes(value) ||
                                 'Invalid level.',
-                        })}
+                        }}
                     />
 
                     <Input
@@ -99,20 +110,33 @@ function CreateClassForm() {
 
                     <Select
                         id="teacherEmail"
+                        name="teacherEmail"
                         label="Form Teacher"
                         placeholder="Assign a form teacher"
                         options={teachers.map((teacher) => ({
-                            label: teacher.name,
+                            label: `${teacher.name}`,
                             value: teacher.email,
                         }))}
                         error={errors.teacherEmail}
-                        registration={register('teacherEmail', {
+                        control={control}
+                        disabled={isCreating}
+                        emptyAction={
+                            <Link
+                                to="/teachers/add"
+                                className="text-[#75489F] hover:underline"
+                                onMouseDown={(e) => e.preventDefault()}
+                            >
+                                Add a teacher
+                            </Link>
+                        }
+                        rules={{
                             required: 'Please select a form teacher.',
                             validate: (value) =>
                                 teachers.some(
                                     (teacher) => teacher.email === value
                                 ) || 'Invalid form teacher.',
-                        })}
+                        }}
+                        emptyMessage="No existing teachers."
                     />
                 </fieldset>
             </Card>
