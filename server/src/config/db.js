@@ -7,13 +7,16 @@ const { Pool } = pg;
 const pool = new Pool({
     connectionString: process.env.DATABASE_URL,
     connectionTimeoutMillis: 10000,
-    ssl: {
-        rejectUnauthorized: true,
-        ca: fs.readFileSync(
-            new URL("../../certs/supabase-ca.crt", import.meta.url),
-            "utf8",
-        ),
-    },
+    ssl:
+        process.env.DATABASE_SSL === "true"
+            ? {
+                  rejectUnauthorized: true,
+                  ca: fs.readFileSync(
+                      new URL("../../certs/supabase-ca.crt", import.meta.url),
+                      "utf8",
+                  ),
+              }
+            : false,
 });
 
 pool.on("error", (error) => {
