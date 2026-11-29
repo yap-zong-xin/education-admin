@@ -12,7 +12,7 @@ export async function registerClass(classData) {
     const teacher = await findTeacherByEmail(teacherEmail);
 
     if (!teacher) {
-        throw AppError.notFound("Teacher not found.");
+        throw AppError.notFound("This teacher is not found.");
     }
 
     try {

@@ -10,7 +10,7 @@ export async function registerTeacher(teacher) {
         return await insertTeacher(teacher);
     } catch (error) {
         if (error.code === PG_ERROR_CODES.UNIQUE_VIOLATION) {
-            throw AppError.conflict("Email already exists.", {
+            throw AppError.conflict("This email address already exists.", {
                 cause: error,
             });
         }
