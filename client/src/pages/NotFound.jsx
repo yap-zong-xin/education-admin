@@ -1,5 +1,4 @@
 import { useNavigate } from 'react-router-dom'
-import { ArrowLeftIcon } from '@heroicons/react/24/solid'
 import Button from '../ui/Button'
 
 function NotFound() {
@@ -19,7 +18,6 @@ function NotFound() {
                 onClick={() => navigate('/', { replace: true })}
                 className="mt-2 bg-primary text-white hover:bg-primary-hover"
             >
-                <ArrowLeftIcon className="size-5" />
                 Go to homepage
             </Button>
         </div>

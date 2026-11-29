@@ -1,4 +1,4 @@
-import { useNavigate, Link } from 'react-router-dom'
+import { useNavigate } from 'react-router-dom'
 import { useForm } from 'react-hook-form'
 import { ArrowLeftIcon } from '@heroicons/react/24/solid'
 import { CLASS_LEVELS } from '../../utils/constants'
@@ -92,15 +92,13 @@ function CreateClassForm() {
                         placeholder="Class Name"
                         error={errors.name}
                         registration={register('name', {
+                            setValueAs: (value) => value.trim(),
                             required: 'Class name is required.',
                             maxLength: {
                                 value: 100,
                                 message:
                                     'Class name must not exceed 100 characters.',
                             },
-                            validate: (value) =>
-                                value.trim() !== '' ||
-                                'Class name is required.',
                         })}
                     />
 

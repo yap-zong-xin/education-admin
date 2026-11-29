@@ -18,3 +18,7 @@ export const CLASS_LEVELS = [
     'Primary 5',
     'Primary 6',
 ]
+
+// follow zod from server
+export const EMAIL_REGEX =
+    /^(?!\.)(?!.*\.\.)([A-Za-z0-9_'+.-]*)[A-Za-z0-9_+-]@([A-Za-z0-9][A-Za-z0-9-]*\.)+[A-Za-z]{2,}$/

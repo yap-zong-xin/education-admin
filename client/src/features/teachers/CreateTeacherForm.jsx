@@ -1,7 +1,7 @@
 import { useNavigate } from 'react-router-dom'
 import { useForm } from 'react-hook-form'
 import { ArrowLeftIcon } from '@heroicons/react/24/solid'
-import { SUBJECTS } from '../../utils/constants'
+import { EMAIL_REGEX, SUBJECTS } from '../../utils/constants'
 import { useCreateTeacher } from './useCreateTeacher'
 
 import Button from '../../ui/Button'
@@ -62,13 +62,12 @@ function CreateTeacherForm() {
                         placeholder="Name"
                         error={errors.name}
                         registration={register('name', {
+                            setValueAs: (value) => value.trim(),
                             required: 'Name is required.',
                             maxLength: {
                                 value: 100,
                                 message: 'Name must not exceed 100 characters.',
                             },
-                            validate: (value) =>
-                                value.trim() !== '' || 'Name is required.',
                         })}
                     />
 
@@ -105,7 +104,7 @@ function CreateTeacherForm() {
                                     'Email address must not exceed 120 characters.',
                             },
                             pattern: {
-                                value: /^[^\s@]+@[^\s@]+\.[^\s@]+$/,
+                                value: EMAIL_REGEX,
                                 message: 'This email address is invalid.',
                             },
                         })}
