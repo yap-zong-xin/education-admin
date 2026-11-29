@@ -120,7 +120,7 @@ function CreateTeacherForm() {
                         registration={register('contactNumber', {
                             required: 'Work contact number is required.',
                             pattern: {
-                                value: /^\d{8}$/,
+                                value: /^6\d{7}$/,
                                 message: 'This work contact number is invalid.',
                             },
                         })}

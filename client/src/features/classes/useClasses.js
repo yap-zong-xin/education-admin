@@ -4,12 +4,15 @@ import { getClasses } from '../../services/apiClasses'
 export function useClasses() {
     const {
         isPending,
+        isError,
+        isFetching,
         data: classes,
         error,
+        refetch,
     } = useQuery({
         queryKey: ['classes'],
         queryFn: getClasses,
     })
 
-    return { isPending, classes, error }
+    return { isPending, isError, isFetching, classes, error, refetch }
 }

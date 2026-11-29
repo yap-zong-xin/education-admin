@@ -11,12 +11,12 @@ import Input from '../../ui/Input'
 import Select from '../../ui/Select'
 import Spinner from '../../ui/Spinner'
 import toast from 'react-hot-toast'
+import FormTeacherSelect from './FormTeacherSelect'
 
 function CreateClassForm() {
     const navigate = useNavigate()
-    // const { teachers, isPending, error } = useTeachers()
-    const { isPending, error } = useTeachers()
-    const teachers = []
+    const { teachers, isPending, isError, isFetching, error, refetch } =
+        useTeachers()
     const { createClass, isCreating } = useCreateClass()
 
     const {
@@ -32,7 +32,12 @@ function CreateClassForm() {
         },
     })
 
+    const isTeacherLoading = isPending
+    const isTeacherError = isError && !teachers
+
     function onSubmit(data) {
+        if (isTeacherLoading || isTeacherError) return
+
         createClass(data, {
             onSuccess: () => {
                 navigate('/classes')
@@ -52,15 +57,6 @@ function CreateClassForm() {
             },
         })
     }
-
-    if (isPending)
-        return (
-            <div className="flex min-h-160 items-center justify-center">
-                <Spinner />
-            </div>
-        )
-
-    if (error) return <p>{error.message}</p>
 
     return (
         <form
@@ -108,35 +104,16 @@ function CreateClassForm() {
                         })}
                     />
 
-                    <Select
-                        id="teacherEmail"
-                        name="teacherEmail"
-                        label="Form Teacher"
-                        placeholder="Assign a form teacher"
-                        options={teachers.map((teacher) => ({
-                            label: `${teacher.name}`,
-                            value: teacher.email,
-                        }))}
-                        error={errors.teacherEmail}
+                    <FormTeacherSelect
+                        teachers={teachers}
+                        isPending={isPending}
+                        isError={isError}
+                        isFetching={isFetching}
+                        error={error}
+                        refetch={refetch}
                         control={control}
+                        fieldError={errors.teacherEmail}
                         disabled={isCreating}
-                        emptyAction={
-                            <Link
-                                to="/teachers/add"
-                                className="text-[#75489F] hover:underline"
-                                onMouseDown={(e) => e.preventDefault()}
-                            >
-                                Add a teacher
-                            </Link>
-                        }
-                        rules={{
-                            required: 'Please select a form teacher.',
-                            validate: (value) =>
-                                teachers.some(
-                                    (teacher) => teacher.email === value
-                                ) || 'Invalid form teacher.',
-                        }}
-                        emptyMessage="No existing teachers."
                     />
                 </fieldset>
             </Card>

@@ -4,12 +4,22 @@ import { getTeachers } from '../../services/apiTeachers'
 export function useTeachers() {
     const {
         isPending,
+        isError,
+        isFetching,
         data: teachers,
         error,
+        refetch,
     } = useQuery({
         queryKey: ['teachers'],
         queryFn: getTeachers,
     })
 
-    return { isPending, teachers, error }
+    return {
+        isPending,
+        isError,
+        isFetching,
+        teachers,
+        error,
+        refetch,
+    }
 }

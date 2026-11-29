@@ -5,16 +5,13 @@ import { useTeachers } from '../features/teachers/useTeachers'
 import Button from '../ui/Button'
 import Card from '../ui/Card'
 import TeacherTable from '../features/teachers/TeacherTable'
-import Spinner from '../ui/Spinner'
 
 function Teachers() {
     const navigate = useNavigate()
-    const { isPending, teachers, error } = useTeachers()
+    const { teachers, isPending, isError, isFetching, error, refetch } =
+        useTeachers()
 
-    if (isPending) return <Spinner />
-    if (error) return <p>{error.message}</p>
-
-    console.log(teachers)
+    const isEmpty = teachers?.length === 0
 
     return (
         <div className="flex flex-col gap-6">
@@ -22,7 +19,8 @@ function Teachers() {
                 <h1 className="text-2xl font-extrabold text-[#333333]">
                     Teachers
                 </h1>
-                {teachers.length > 0 && (
+
+                {!isEmpty && (
                     <Button
                         className="bg-primary text-white hover:bg-primary-hover"
                         onClick={() => navigate('/teachers/add')}
@@ -33,7 +31,7 @@ function Teachers() {
                 )}
             </div>
 
-            {teachers.length === 0 ? (
+            {isEmpty ? (
                 <Card className="flex min-h-160 flex-col items-center justify-center gap-6">
                     <p className="text-lg font-extrabold">
                         There are no existing teachers yet.
@@ -47,7 +45,14 @@ function Teachers() {
                     </Button>
                 </Card>
             ) : (
-                <TeacherTable teachers={teachers} />
+                <TeacherTable
+                    teachers={teachers}
+                    isPending={isPending}
+                    isError={isError}
+                    isFetching={isFetching}
+                    error={error}
+                    refetch={refetch}
+                />
             )}
         </div>
     )

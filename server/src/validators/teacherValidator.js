@@ -15,5 +15,5 @@ export const createTeacherSchema = z.object({
     contactNumber: z
         .string()
         .min(1, "Work contact number is required.")
-        .regex(/^\d{8}$/, "This work contact number is invalid."),
+        .regex(/^6\d{7}$/, "This work contact number is invalid."),
 });
