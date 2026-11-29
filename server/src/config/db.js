@@ -13,7 +13,7 @@ const pool = new Pool({
                   rejectUnauthorized: true,
                   ca: fs.readFileSync(
                       new URL("../../certs/supabase-ca.crt", import.meta.url),
-                      "utf8",
+                      "utf8"
                   ),
               }
             : false,

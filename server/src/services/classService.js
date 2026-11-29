@@ -25,7 +25,7 @@ export async function registerClass(classData) {
         if (error.code === PG_ERROR_CODES.UNIQUE_VIOLATION) {
             throw AppError.conflict(
                 "This teacher is already assigned to a class.",
-                { cause: error },
+                { cause: error }
             );
         }
 
