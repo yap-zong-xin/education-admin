@@ -8,6 +8,7 @@ import Teachers from './pages/Teachers'
 import Classes from './pages/Classes'
 import AddTeacher from './pages/AddTeacher'
 import AddClass from './pages/AddClass'
+import NotFound from './pages/NotFound'
 
 export default function App() {
     return (
@@ -37,6 +38,7 @@ export default function App() {
                         <Route path="teachers" element={<Teachers />} />
                         <Route path="teachers/add" element={<AddTeacher />} />
                         <Route path="classes/add" element={<AddClass />} />
+                        <Route path="*" element={<NotFound />} />
                     </Route>
                 </Routes>
             </BrowserRouter>
