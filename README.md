@@ -36,7 +36,7 @@ npm ci
 Install backend dependencies:
 
 ```bash
-cd server
+cd ../server
 npm ci
 ```
 
@@ -48,6 +48,8 @@ npm ci
 4. Obtain your database connection string from **Connect → Session pooler** in the Supabase dashboard.
 
 Alternatively, an existing local PostgreSQL database can be used by executing the same schema script.
+
+**Note:** The application has only been tested with Supabase PostgreSQL.
 
 ### Environment Variables
 
@@ -146,3 +148,6 @@ The tests use mocked database repositories, so a running database or API server 
 
 - **Web Application (Vercel):** https://education-admin-six.vercel.app
 - **API Server (Render):** https://education-admin-api.onrender.com
+
+**Note:** The API is hosted on Render's free tier. The initial request
+may take longer to respond after a period of inactivity.
