@@ -144,5 +144,5 @@ The tests use mocked database repositories, so a running database or API server 
 
 ## Deployment
 
-- **Web Application (Vercel):** XXX
-- **API Server (Render):** XXX
+- **Web Application (Vercel):** https://education-admin-six.vercel.app
+- **API Server (Render):** https://education-admin-api.onrender.com
