@@ -1,6 +1,6 @@
 function FormRow({ label, id, error, children }) {
     return (
-        <div className="flex w-2/5 flex-col gap-2">
+        <div className="flex w-full flex-col gap-2 md:w-2/5">
             <label htmlFor={id} className="text-sm font-semibold">
                 {label}
             </label>

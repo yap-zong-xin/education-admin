@@ -1,8 +1,8 @@
 import Card from './Card'
 
-function Table({ columns, children }) {
+function Table({ columns, children, fallback }) {
     return (
-        <Card className="p-8">
+        <Card className="p-4 sm:p-8">
             <div className="overflow-x-auto">
                 <table className="w-full min-w-200 table-fixed text-left text-sm">
                     <thead className="bg-gray-100">
@@ -22,6 +22,8 @@ function Table({ columns, children }) {
                     <tbody>{children}</tbody>
                 </table>
             </div>
+
+            {fallback}
         </Card>
     )
 }

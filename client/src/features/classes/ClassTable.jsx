@@ -19,37 +19,34 @@ function ClassTable({
     refetch,
 }) {
     return (
-        <Table columns={columns}>
-            {isPending ? (
-                <tr>
-                    <td colSpan={columns.length} className="py-12">
+        <Table
+            columns={columns}
+            fallback={
+                isPending ? (
+                    <div className="py-12">
                         <Spinner />
-                    </td>
-                </tr>
-            ) : isError && !classes ? (
-                <tr>
-                    <td colSpan={columns.length}>
-                        <ErrorState
-                            title="Unable to load classes"
-                            message={error.message}
-                            onRetry={() => refetch()}
-                            isRetrying={isFetching}
-                        />
-                    </td>
-                </tr>
-            ) : (
-                classes.map((c, index) => (
-                    <TableRow
-                        key={index}
-                        values={[
-                            index + 1,
-                            c.level,
-                            c.name,
-                            c.formTeacher.name,
-                        ]}
+                    </div>
+                ) : isError && !classes ? (
+                    <ErrorState
+                        title="Unable to load classes"
+                        message={error.message}
+                        onRetry={() => refetch()}
+                        isRetrying={isFetching}
                     />
-                ))
-            )}
+                ) : null
+            }
+        >
+            {classes?.map((classData, index) => (
+                <TableRow
+                    key={index}
+                    values={[
+                        index + 1,
+                        classData.level,
+                        classData.name,
+                        classData.formTeacher.name,
+                    ]}
+                />
+            ))}
         </Table>
     )
 }

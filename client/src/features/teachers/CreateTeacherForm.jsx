@@ -54,7 +54,7 @@ function CreateTeacherForm() {
             className="flex flex-col gap-6"
             onSubmit={handleSubmit(onSubmit)}
         >
-            <Card className="p-8">
+            <Card>
                 <fieldset disabled={isCreating} className="flex flex-col gap-6">
                     <Input
                         id="name"
@@ -132,7 +132,7 @@ function CreateTeacherForm() {
                     type="button"
                     onClick={() => navigate(-1)}
                     disabled={isCreating}
-                    className="border border-primary text-primary hover:bg-gray-200"
+                    className="flex-1 border border-primary text-primary hover:bg-gray-200 sm:flex-none"
                 >
                     <ArrowLeftIcon className="size-5" /> Back
                 </Button>
@@ -140,7 +140,7 @@ function CreateTeacherForm() {
                 <Button
                     type="submit"
                     disabled={isCreating}
-                    className="bg-primary text-white hover:bg-primary-hover"
+                    className="flex-1 bg-primary text-white hover:bg-primary-hover sm:flex-none"
                 >
                     {isCreating && <Spinner size="sm" className="text-white" />}
                     {isCreating ? 'Adding...' : 'Add Teacher'}

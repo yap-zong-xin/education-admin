@@ -16,7 +16,7 @@ function FormTeacherSelect({
 }) {
     if (isPending)
         return (
-            <div className="flex w-2/5 flex-col gap-2">
+            <div className="flex w-full flex-col gap-2 md:w-2/5">
                 <p className="text-sm font-semibold">Form Teacher</p>
 
                 <div className="flex items-center gap-3 rounded-md border border-gray-300 px-4 py-3">
@@ -28,7 +28,7 @@ function FormTeacherSelect({
 
     if (isError && !teachers)
         return (
-            <div className="flex w-2/5 flex-col gap-2">
+            <div className="flex w-full flex-col gap-2 md:w-2/5">
                 <p className="text-sm font-semibold">Form Teacher</p>
 
                 <div className="flex flex-col items-start gap-3 rounded-md border border-red-300 p-4">

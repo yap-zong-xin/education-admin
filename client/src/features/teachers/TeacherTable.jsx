@@ -20,41 +20,38 @@ function TeacherTable({
     refetch,
 }) {
     return (
-        <Table columns={columns}>
-            {isPending ? (
-                <tr>
-                    <td colSpan={columns.length} className="py-12">
+        <Table
+            columns={columns}
+            fallback={
+                isPending ? (
+                    <div className="py-12">
                         <Spinner />
-                    </td>
-                </tr>
-            ) : isError && !teachers ? (
-                <tr>
-                    <td colSpan={columns.length}>
-                        <ErrorState
-                            title="Unable to load teachers"
-                            message={error.message}
-                            onRetry={() => refetch()}
-                            isRetrying={isFetching}
-                        />
-                    </td>
-                </tr>
-            ) : (
-                teachers.map((teacher, index) => (
-                    <TableRow
-                        key={teacher.email}
-                        values={[
-                            index + 1,
-                            teacher.name,
-                            teacher.subject,
-                            teacher.email,
-                            teacher.contactNumber.replace(
-                                /^(\d{4})(\d{4})$/,
-                                '$1 $2'
-                            ),
-                        ]}
+                    </div>
+                ) : isError && !teachers ? (
+                    <ErrorState
+                        title="Unable to load teachers"
+                        message={error.message}
+                        onRetry={() => refetch()}
+                        isRetrying={isFetching}
                     />
-                ))
-            )}
+                ) : null
+            }
+        >
+            {teachers?.map((teacher, index) => (
+                <TableRow
+                    key={teacher.email}
+                    values={[
+                        index + 1,
+                        teacher.name,
+                        teacher.subject,
+                        teacher.email,
+                        teacher.contactNumber.replace(
+                            /^(\d{4})(\d{4})$/,
+                            '$1 $2'
+                        ),
+                    ]}
+                />
+            ))}
         </Table>
     )
 }
